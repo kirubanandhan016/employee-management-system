@@ -6,6 +6,8 @@ from decimal import Decimal
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.core.config import get_settings
+
 from app.core.security import hash_password
 from app.models.attendance import Attendance, AttendanceStatus
 from app.models.department import Department
@@ -17,6 +19,18 @@ from app.models.user import User, UserRole
 
 def seed_demo_data(db: Session) -> None:
     """Populate initial company records if the database has no users yet."""
+    settings = get_settings()
+    demo_passwords = {
+        "admin": settings.DEMO_ADMIN_PASSWORD,
+        "hr": settings.DEMO_HR_PASSWORD,
+        "employee": settings.DEMO_EMPLOYEE_PASSWORD,
+    }
+    if not all(demo_passwords.values()):
+        raise RuntimeError(
+            "Set DEMO_ADMIN_PASSWORD, DEMO_HR_PASSWORD, and "
+            "DEMO_EMPLOYEE_PASSWORD before enabling demo seeding."
+        )
+
     user_count = db.scalar(select(func.count(User.id))) or 0
     if user_count > 0:
         return
@@ -34,21 +48,21 @@ def seed_demo_data(db: Session) -> None:
     admin_user = User(
         email="admin@company.com",
         full_name="Elena Vance",
-        hashed_password=hash_password("Admin@123"),
+        hashed_password=hash_password(demo_passwords["admin"]),
         role=UserRole.ADMIN,
         is_active=True,
     )
     hr_user = User(
         email="hr@company.com",
         full_name="Marcus Chen",
-        hashed_password=hash_password("HrManager@123"),
+        hashed_password=hash_password(demo_passwords["hr"]),
         role=UserRole.HR_MANAGER,
         is_active=True,
     )
     emp_user = User(
         email="employee@company.com",
         full_name="Sophia Patel",
-        hashed_password=hash_password("Employee@123"),
+        hashed_password=hash_password(demo_passwords["employee"]),
         role=UserRole.EMPLOYEE,
         is_active=True,
     )

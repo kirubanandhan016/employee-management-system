@@ -15,9 +15,9 @@ class Settings(BaseSettings):
     API_V1_PREFIX: str = "/api/v1"
     ENVIRONMENT: str = "development"
 
-    DATABASE_URL: str = "postgresql+psycopg://ems_user:ems_strong_password_change_me@localhost:5432/ems_db"
+    DATABASE_URL: str = "sqlite:///./local.db"
 
-    SECRET_KEY: str = "dev-insecure-secret-key-change-in-production-at-least-32-chars"
+    SECRET_KEY: str = ""
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
@@ -27,7 +27,10 @@ class Settings(BaseSettings):
         "http://localhost:3000",
         "http://127.0.0.1:3000",
     ]
-    SEED_DEMO_DATA: bool = True
+    SEED_DEMO_DATA: bool = False
+    DEMO_ADMIN_PASSWORD: str = ""
+    DEMO_HR_PASSWORD: str = ""
+    DEMO_EMPLOYEE_PASSWORD: str = ""
 
     model_config = SettingsConfigDict(
         env_file=".env",

@@ -157,11 +157,12 @@ erDiagram
    ```bash
    cp .env.example .env
    ```
-2. Build and launch PostgreSQL, FastAPI (with Alembic migrations + demo seed), and React:
+2. Edit `.env` and replace `POSTGRES_PASSWORD` and `SECRET_KEY` with unique random values. Use a hex database password so the PostgreSQL URL is valid without additional URL encoding. Demo seeding is disabled by default.
+3. Build and launch PostgreSQL, FastAPI (with Alembic migrations), and React:
    ```bash
    docker compose up --build
    ```
-3. Access the services:
+4. Access the services:
    - **Frontend App**: http://localhost:3000
    - **Swagger / OpenAPI Docs**: http://localhost:8000/docs
    - **ReDoc**: http://localhost:8000/redoc
@@ -211,13 +212,9 @@ Tests run against an isolated in-memory SQLite database with foreign keys enable
 
 ---
 
-## 7. Demo Accounts (Seeded Automatically when `SEED_DEMO_DATA=true`)
+## 7. Optional Demo Data
 
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| **Admin** | `admin@company.com` | `Admin@123` |
-| **HR Manager** | `hr@company.com` | `HrManager@123` |
-| **Employee** | `employee@company.com` | `Employee@123` |
+Demo seeding is disabled by default. To enable it for a local portfolio demo, set `SEED_DEMO_DATA=true` and provide three unique, private values in the root `.env` file: `DEMO_ADMIN_PASSWORD`, `DEMO_HR_PASSWORD`, and `DEMO_EMPLOYEE_PASSWORD`. The seeder hashes these values with Argon2id. Do not reuse real passwords, publish demo credentials, or enable demo seeding in a public deployment.
 
 ---
 

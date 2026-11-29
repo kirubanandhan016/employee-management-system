@@ -19,6 +19,8 @@ settings = get_settings()
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     """Run optional demo data seeding in development mode on startup."""
+    if len(settings.SECRET_KEY) < 32:
+        raise RuntimeError("Set SECRET_KEY to a unique random value of at least 32 characters.")
     if settings.SEED_DEMO_DATA and settings.ENVIRONMENT != "test":
         db = SessionLocal()
         try:
