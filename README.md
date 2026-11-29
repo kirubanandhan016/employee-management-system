@@ -157,11 +157,12 @@ erDiagram
    ```bash
    cp .env.example .env
    ```
-2. Build and launch PostgreSQL, FastAPI (with Alembic migrations + demo seed), and React:
+2. Edit `.env` and replace `POSTGRES_PASSWORD` and `SECRET_KEY` with unique random values. Use a hex database password so the PostgreSQL URL is valid without additional URL encoding. Demo seeding is disabled by default.
+3. Build and launch PostgreSQL, FastAPI (with Alembic migrations), and React:
    ```bash
    docker compose up --build
    ```
-3. Access the services:
+4. Access the services:
    - **Frontend App**: http://localhost:3000
    - **Swagger / OpenAPI Docs**: http://localhost:8000/docs
    - **ReDoc**: http://localhost:8000/redoc
